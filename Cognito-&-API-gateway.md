@@ -1,5 +1,5 @@
 [TOC]
-###### tags: `readmoo`,`cognito`, `api gateway`
+###### tags: `cognito`, `api gateway`
 
 # AWS Cognito
 
