@@ -1,5 +1,5 @@
 # 測試 cognito api
-###### tags: `readmoo` `cognito` `api gateway`
+###### tags: `cognito` `api gateway`
 
 ## 開發環境
 ### 建立一支api
@@ -34,3 +34,6 @@
 ![](https://i.imgur.com/Lx1izNT.png)
 
 打 api gateway 的 api 可以不設定回傳值，curl 會回傳 `true`
+
+### 測試程式
+https://github.com/eCrowdMedia/AWS/tree/feature/cognito_test/cognito-test
