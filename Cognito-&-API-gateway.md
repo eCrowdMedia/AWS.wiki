@@ -65,3 +65,10 @@ curl -d grant_type=client_credentials -X POST --user $CLIENT_ID:$CLIENT_SECRETE 
 *  按下 `request token` 就會建立一個記錄並取得由 `cognito` 得到的 `access_token`
 *  若要使用，按下 `use token`的按鈕，就會帶到這個 `request` 的`headers` 裡
 
+## 補充說明
+
+在透過 `endpoints` 的方式做串接前，必需要設定的部份
+
+在 `App client list` 所建立的 `app client` 資訊當中，有一項 `Hosted UI` 當中的參數要設定成下圖
+
+![](https://i.imgur.com/YKuPHFT.png)
