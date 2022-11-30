@@ -3,12 +3,20 @@
 ## 建立 api gateway
 * 官方參考教學：[教學課程：建置具有非 HTTP 代理整合的 REST API](https://docs.aws.amazon.com/zh_tw/apigateway/latest/developerguide/api-gateway-create-api-step-by-step.html)
 
-### 定義 resource 名稱
-* 由於`部署名稱(Stage name)`屬於自訂，為了配合 swagger ui 的格式，定義如下例
-	* swagger 網址：https://readmoo.tw/api/doc/index/<font color="green">moopub/v1</font>
-	* swagger Base URL： xxxx.com/<font color="green">moopub/v1</font>
-	* galao swagger php：<font color="green">moopub_v1</font>.php
-* 因此將 `stage name` 定義成 `moopub`，`v1` 則定義在 `Resources` 裡作為開頭，如此部署後的網址就能搭配 swagger 的預定長相
+### 階段名稱 (stages)
+`階段名稱(Stage name)` 與 `resource` 路由名稱不影響，為區隔版本，還是建議加上 `dev`、`test`、`production` 的字樣
+
+### 資源名稱 (resources)
+當有使用自訂網址時，會做`api mappings`操作，`stage name` 會被隱藏到自訂網址裡，所以 `resources` 就必須與 `swagger ui` 定義的名稱一致，在打 api 時的路由才會相同
+
+例：
+
+原始網址：`https://l4emyu384k.execute-api.ap-northeast-1.amazonaws.com/moopub-test/moopub/v1/notification`
+
+自訂網址：`api-gateway.readmoo.tw.joyce.ohread.com`
+
+API MAPPINGS 後變成
+`api-gateway.readmoo.tw.joyce.ohread.com/moopub/v1/notification`
 
 ### 建立 url path 參數
 * 先找到你要增加的路徑，在 `actions` 的下拉按鈕中，一樣選擇 `create resource`，在設定畫面上
@@ -18,10 +26,18 @@
 
 ### 建立各種請求參數(Request parameters)
 * 無論是何種參數定義，都必須先在 `Method Request` 頁面裡先建立完畢，再到 `Integration Request` 補上 `Mapped from` 的內容
-	* path：	`method.request.path.<path name>`
-	* query string：`method.request.querystring.<query string name>`
-	* header：`method.request.header.<header name>`
-	* Request Body: 使用定義好的 model，未實測
+
+### Method Request
+* Request Paths (網址參數)
+* URL Query String (?q=1&a=2)
+* HTTP Request Headers (http header)
+* Request Body (json code)
+
+### Integration Request
+* URL Paths Parameters：`method.request.path.<path name>`
+* URL Query String Parameters：`method.request.querystring.<query string name>`
+* HTTP Headers：`method.request.header.<header name>`
+* Request Body：使用定義好的 model，未實測。 method 為 GET 則沒有此項目
 
 ### 建立各種回應(Response)
 * 與 request 相同，也是必須在 `Method Response` 先建立好預定的 `http status`，再到 `Integration Response` 操作 `Add integration response`
